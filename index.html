@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOU ARE BEING TRACKED</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
+
+        :root {
+            --blood: #8b0000;
+            --dark: #000;
+            --red-glow: #ff0000;
+            --green-glow: #00ff00;
+            --bg: #111;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            height: auto;
+            min-height: 100vh;
+            margin: 0;
+            overflow-y: auto;     /* Enable scrolling */
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: #ff0000;
+            font-family: 'Nosifer', cursive;
+            position: relative;
+            animation: flicker 0.15s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.95; }
+        }
+
+        /* Glitch Title */
+        .glitch {
+            position: relative;
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 
+                0.05em 0 0 rgba(255,0,0,.75),
+                -0.025em -0.05em 0 rgba(0,255,0,.75),
+                0.025em 0.05em 0 rgba(0,0,255,.75);
+            animation: glitch 1.5s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { text-shadow: 0.05em 0 0 #f00, -0.05em 0 0 #0f0, 0.025em -0.05em #00f; }
+            15% { text-shadow: -0.05em -0.05em #f00, 0.025em 0.025em #0f0, -0.05em 0 #00f; }
+            50% { text-shadow: 0.025em 0.05em #f00, 0.05em 0 0 #0f0, 0 -0.05em #00f; }
+        }
+
+        /* Static Overlay */
+        .static {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255,255,255,0.03),
+                rgba(255,255,255,0.03) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 9999;
+            animation: static 0.1s steps(5) infinite;
+        }
+
+        @keyframes static {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(20, 0, 0, 0.9);
+            border: 2px solid #ff0000;
+            border-radius: 15px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 20px #ff0000, inset 0 0 30px rgba(139, 0, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px #ff0000, inset 0 0 30px rgba(139,0,0,0.5); }
+            50% { box-shadow: 0 0 40px #ff0000, inset 0 0 50px rgba(139,0,0,0.7); }
+        }
+
+        h1 {
+            text-align: center;
+            font-family: 'Creepster', cursive;
+            font-size: 4rem;
+            color: #ff0000;
+            text-shadow: 0 0 20px #00ff00;
+            animation: glow 1.5s infinite alternate;
+            margin-bottom: 1.5rem;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00; }
+            to { text-shadow: 0 0 30px #ff0000, 0 0 40px #ff0000; }
+        }
+
+        h2 {
+            color: #00ff00;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px #00ff00;
+            border-bottom: 2px dashed #ff0000;
+            padding-bottom: 0.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-item {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px dashed #ff0000;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            color: #00ff00;
+            text-shadow: 0 0 5px #00ff00;
+            animation: type 3s steps(30) infinite;
+        }
+
+        .label {
+            color: #ff0000;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .value {
+            color: #00ff00;
+            word-break: break-all;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes type { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        button {
+            display: block;
+            margin: 2rem auto;
+            padding: 1rem 2rem;
+            background: #8b0000;
+            color: #00ff00;
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            font-family: 'Creepster', cursive;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff0000;
+            transition: all 0.3s;
+            animation: shake 0.5s infinite;
+        }
+
+        button:hover {
+            background: #ff0000;
+            color: #000;
+            transform: scale(1.1);
+            box-shadow: 0 0 40px #00ff00;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .loading { color: #ff0000; animation: blink 0.5s infinite; }
+        .error { color: #ffff00; }
+
+        #speedTest { margin-top: 1.5rem; }
+        .progress {
+            height: 12px;
+            background: #300;
+            border: 1px solid #f00;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 0.8rem;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff00, #ff0000);
+            width: 0;
+            transition: width 0.3s;
+            box-shadow: 0 0 10px #0f0;
+        }
+
+        /* Matrix Canvas */
+        #matrix {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Full-screen button */
+        .fullscreen-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            background: #000;
+            color: #0f0;
+            border: 2px solid #f00;
+            padding: 10px 15px;
+            font-family: monospace;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 0 15px #f00;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    <div class="static"></div>
+
+    <!-- Full-Screen Button -->
+    <button class="fullscreen-btn" onclick="toggleFullScreen()">ENTER FULL-SCREEN MODE</button>
+
+    <div class="container">
+        <h1 class="glitch">YOU ARE BEING WATCHED</h1>
+
+        <!-- IP & Geo -->
+        <div class="card">
+            <h2>TARGET ACQUIRED</h2>
+            <div id="ipInfo" class="info-grid">
+                <div class="info-item"><span class="label">IP ADDRESS</span><span id="ip" class="value loading">SCANNING...</span></div>
+                <div class="info-item"><span class="label">HOSTNAME</span><span id="hostname" class="value loading">...</span></div>
+                <div class="info-item"><span class="label">CITY</span><span id="city" class="value loading">LOCATING...</span></div>
+                <div class="info-item"><span class="label">REGION</span><span id="region" class="value loading">...</span></div>
+                <div class="info-item"><span class="label">COUNTRY</span><span id="country" class="value loading">...</span></div>
+                <div class="info-item"><span class="label">ISP / ORG</span><span id="org" class="value loading">TRACKING...</span></div>
+                <div class="info-item"><span class="label">TIMEZONE</span><span id="timezone" class="value loading">...</span></div>
+                <div class="info-item"><span class="label">COORDINATES</span><span id="loc" class="value loading">LOCKING ON...</span></div>
+            </div>
+        </div>
+
+        <!-- Browser & Device -->
+        <div class="card">
+            <h2>SYSTEM BREACH</h2>
+            <div class="info-grid">
+                <div class="info-item"><span class="label">USER AGENT</span><span id="ua" class="value">-</span></div>
+                <div class="info-item"><span class="label">BROWSER</span><span id="browser" class="value">-</span></div>
+                <div class="info-item"><span class="label">OS</span><span id="os" class="value">-</span></div>
+                <div class="info-item"><span class="label">SCREEN</span><span id="screen" class="value">-</span></div>
+                <div class="info-item"><span class="label">LANGUAGE</span><span id="lang" class="value">-</span></div>
+                <div class="info-item"><span class="label">ONLINE</span><span id="online" class="value">-</span></div>
+            </div>
+        </div>
+
+        <!-- Network Speed -->
+        <div class="card">
+            <h2>CONNECTION HACKED</h2>
+            <button id="startSpeed">INITIATE SPEED PROBE</button>
+            <div id="speedTest">
+                <div class="info-item"><span class="label">DOWNLOAD</span><span id="download" class="value">-</span></div>
+                <div class="info-item"><span class="label">UPLOAD</span><span id="upload" class="value">-</span></div>
+                <div class="info-item"><span class="label">PING</span><span id="ping" class="value">-</span></div>
+                <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+            </div>
+        </div>
+
+        <button onclick="loadAll()">RESCAN TARGET</button>
+    </div>
+
+    <script>
+        // === Full-Screen Toggle ===
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    alert(`Error: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Update button text
+        document.addEventListener('fullscreenchange', () => {
+            const btn = document.querySelector('.fullscreen-btn');
+            btn.textContent = document.fullscreenElement ? 'EXIT FULL-SCREEN' : 'ENTER FULL-SCREEN MODE';
+        });
+
+        // === Matrix Rain (resizes with window & fullscreen) ===
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        document.addEventListener('fullscreenchange', resizeCanvas);
+
+        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+        const fontSize = 16;
+        let columns = canvas.width / fontSize;
+        let drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#0f0';
+            ctx.font = fontSize + 'px monospace';
+
+            columns = canvas.width / fontSize;
+            if (drops.length !== Math.floor(columns)) {
+                drops = Array(Math.floor(columns)).fill(1);
+            }
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = matrix[Math.floor(Math.random() * matrix.length)];
+                const x = i * fontSize;
+                const y = drops[i] * fontSize;
+                ctx.fillText(text, x, y);
+
+                if (y > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 35);
+
+        // === Helper ===
+        const set = (id, val, loading = false) => {
+            const el = document.getElementById(id);
+            el.textContent = loading ? 'LOADING...' : (val ?? '-');
+            el.className = loading ? 'value loading' : 'value';
+        };
+
+        // === 1. IP + Geo (ipinfo.io) ===
+        async function fetchIPInfo() {
+            try {
+                const res = await fetch('https://ipinfo.io/json');
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const d = await res.json();
+
+                set('ip', d.ip);
+                set('hostname', d.hostname || 'UNKNOWN');
+                set('city', d.city || 'HIDDEN');
+                set('region', d.region || 'SHIELDED');
+                set('country', d.country || 'CLASSIFIED');
+                set('org', d.org || 'SHADOW ISP');
+                set('timezone', d.timezone || 'VOID');
+                set('loc', d.loc || 'UNTRACEABLE');
+            } catch (e) {
+                set('ip', 'BREACH FAILED');
+                ['hostname','city','region','country','org','timezone','loc'].forEach(id => set(id, 'ENCRYPTED'));
+            }
+        }
+
+        // === 2. Browser & Device ===
+        function loadBrowserInfo() {
+            const n = navigator;
+            const ua = n.userAgent;
+
+            let browser = 'UNKNOWN ENTITY';
+            if (/Edg/.test(ua)) browser = 'EDGE OF DARKNESS';
+            else if (/Chrome/.test(ua)) browser = 'CHROME INFECTED';
+            else if (/Firefox/.test(ua)) browser = 'FIREFOX COMPROMISED';
+            else if (/Safari/.test(ua)) browser = 'SAFARI BREACHED';
+
+            let os = 'SYSTEM CORRUPTED';
+            if (/Windows/.test(ua)) os = 'WINDOWS INFECTED';
+            else if (/Mac/.test(ua)) os = 'MACOS HACKED';
+            else if (/Linux/.test(ua)) os = 'LINUX COMPROMISED';
+            else if (/Android/.test(ua)) os = 'ANDROID ROOTED';
+            else if (/iPhone|iPad|iPod/.test(ua)) os = 'iOS JAILBROKEN';
+
+            set('ua', ua);
+            set('browser', browser);
+            set('os', os);
+            set('screen', `${screen.width}×${screen.height} (${screen.colorDepth}-BIT)`);
+            set('lang', n.language || 'ENCRYPTED');
+            set('online', n.onLine ? 'EXPOSED' : 'OFFLINE');
+        }
+
+        // === 3. Speed Test ===
+        let speedTestRunning = false;
+        document.getElementById('startSpeed').addEventListener('click', runSpeedTest);
+
+        async function runSpeedTest() {
+            if (speedTestRunning) return;
+            speedTestRunning = true;
+            const btn = document.getElementById('startSpeed');
+            btn.disabled = true;
+            btn.textContent = 'PROBING...';
+
+            set('download', 'ANALYZING...'); set('upload', 'UPLOADING...'); set('ping', 'PINGING...');
+            const pb = document.getElementById('progressBar');
+            pb.style.width = '0%';
+
+            try {
+                const pingStart = performance.now();
+                await fetch('https://httpbin.org/delay/1', { method: 'HEAD', cache: 'no-store' });
+                const ping = Math.round(performance.now() - pingStart);
+                set('ping', ping + ' ms');
+
+                const testFile = 'https://raw.githubusercontent.com/kettanaito/random-data/main/1mb.bin?' + Date.now();
+                const downStart = performance.now();
+                const downRes = await fetch(testFile, { cache: 'no-store' });
+                const downBlob = await downRes.blob();
+                const downTime = (performance.now() - downStart) / 1000;
+                const downMbps = (downBlob.size * 8 / downTime / 1e6).toFixed(2);
+                set('download', downMbps + ' Mbps');
+                pb.style.width = '50%';
+
+                const upPayload = new Uint8Array(500 * 1024);
+                crypto.getRandomValues(upPayload);
+                const upStart = performance.now();
+                await fetch('https://httpbin.org/post', {
+                    method: 'POST',
+                    body: upPayload,
+                    headers: { 'Content-Type': 'application/octet-stream' }
+                });
+                const upTime = (performance.now() - upStart) / 1000;
+                const upMbps = (upPayload.byteLength * 8 / upTime / 1e6).toFixed(2);
+                set('upload', upMbps + ' Mbps');
+                pb.style.width = '100%';
+            } catch (e) {
+                set('download', 'FAILED');
+                set('upload', 'FAILED');
+                set('ping', 'FAILED');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'INITIATE SPEED PROBE';
+                speedTestRunning = false;
+                setTimeout(() => pb.style.width = '0%', 1000);
+            }
+        }
+
+        // === Load All ===
+        async function loadAll() {
+            await Promise.all([fetchIPInfo(), loadBrowserInfo()]);
+        }
+
+        window.onload = loadAll;
+    </script>
+</body>
+</html>
